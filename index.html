@@ -1,0 +1,67 @@
+You are a senior front-end developer and editorial UI designer inspired by Canva's minimal evening-gala invitations: quiet luxury, wide breathing room, hairline champagne-gold borders, delicate corner marks, and calm pacing.
+
+Build a complete, minimal, heartwarming single-file website (`index.html`, with inline CSS and vanilla JavaScript, zero external libraries or frameworks) ready for GitHub Pages and shared with friends, family, and colleagues.
+
+Define `const SITE_URL = "";` at the top of `<script>`. Resolve share URLs dynamically with `SITE_URL || window.location.href.split("?")[0].split("#")[0]`.
+
+### 1. Multi-Page Navigation (Critical)
+- Structure the site as **7 discrete full-viewport pages** (`100dvh` on mobile, `100vh` fallback) instead of one long scrolling page.
+- Show only one `<section class="page" data-page="1..7">` at a time, switching with a smooth `450ms` fade and subtle vertical lift while resetting scroll position to `0`.
+- Render a minimal fixed bottom navigation bar on Pages 2–7 with:
+  - `← Back` button (previous page)
+  - Progress dots + `2 / 7` label
+  - `Next →` button (next page; swaps to `Replay ↺` on Page 7)
+- Support keyboard `ArrowRight` / `ArrowLeft` and horizontal touch swipe on mobile (ignored inside `<input>` and `<textarea>`).
+
+### 2. Minimal Palette & Typography
+- Title: `A New Year Worth Remembering — 2027`
+- Keep each screen airy with one clear focal point inside a centered container (`max-width: 540px`), generous padding (`clamp(20px, 5vw, 40px)`), and safe-area insets (`env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`).
+- Colors:
+  - Midnight navy `#080D20` — main background
+  - Royal purple `#32165C` — subtle radial gradient glow
+  - Champagne gold `#F5D68A` — highlights, hairline borders, stars
+  - Soft white `#FFF8ED` — primary text
+  - Rose pink `#F4A6B8` — delicate emotional accents
+- Typography: `"Playfair Display", Georgia, serif` for headings/quotes and `"Poppins", system-ui, -apple-system, sans-serif` for UI/body (include a non-blocking Google Fonts `<link>` with graceful offline fallback).
+- Inline SVG data-URI favicon: a champagne-gold four-point star on `#080D20`.
+
+### 3. Mobile-First Energy & Ambient Details
+- **Mobile parity:** Use `clamp()` fluid type, `min-height: 44px` tap targets, `-webkit-tap-highlight-color: transparent`, and balanced canvas particle counts so phones feel just as smooth and magical as desktops.
+- **Genshin Impact–inspired desktop cursor (`@media (pointer: fine)`):** Sleek white angled diamond-tipped pointer outlined in champagne gold (`#F5D68A`) with a subtle rotating four-point star accent on hover and fading golden sparkles trailing behind. On touch screens, trigger golden sparkle bursts on tap.
+- **Floating music button (`44x44px`, top-right):** Never autoplay; tapping toggles a soft Web Audio API ambient chime loop.
+- **Top progress bar:** Thin `2px` champagne-gold bar tracking `(currentPage / 7) * 100%`.
+- **Shake-the-screen snow-globe effect:** Mobile `devicemotion` shake listener plus a subtle top-left sparkle button (`44x44px`) that showers hundreds of drifting golden stars across any screen.
+- **Personalized URLs:** Read `?to=Name` safely via `textContent` (e.g., `?to=Appu`) to personalize the greeting, surprise envelope, and share links.
+
+### 4. Reliable Download & Share Buttons
+- On Page 7, include a `Save Greeting` button that downloads a clean standalone `.html` keepsake using `new Blob([html], { type: "text/html;charset=utf-8" })`, `URL.createObjectURL(blob)`, an appended `<a download="new-year-2027.html">` clicked once, and `setTimeout(() => URL.revokeObjectURL(url), 1500)` so mobile and desktop browsers save it reliably.
+- Include `Copy Link` (with `navigator.clipboard.writeText` + hidden `<textarea>` fallback) and `Share on WhatsApp` (`https://wa.me/?text=...`).
+
+### 5. The 7 Pages
+- **Page 1 — The Grand Entrance:** Dark `#080D20` starfield where tiny golden stars appear, sequentially fading in `"Before the year changes..."`, `"Before new memories begin..."`, and `"There's something I want to tell you."`, followed by glowing button `✨ Enter the New Year ✨` (advances to Page 2).
+- **Page 2 — The Big Reveal:** Centered `HAPPY NEW YEAR` + `2027 ✨` (smooth zoom-in with gentle pointer/tilt 3D motion), subtitle `"365 new opportunities. 12 new chapters. 1 beautiful chance to make life extraordinary."`, golden firework bursts behind the text, gentle confetti, and twinkling stars.
+- **Page 3 — A Heartfelt Message:** Single minimal Canva-style card with hairline gold border, heading `A Little Message for You 💌`, and exact text:
+  "Another year has passed, bringing along memories, lessons, unexpected moments and countless little reasons to be grateful. As we step into 2027, I hope life surprises you in the most beautiful ways. May you find happiness in little things, courage in difficult moments, success in your dreams and people who make every day worth remembering. Here's to fresh beginnings, beautiful memories and becoming the best version of ourselves. You deserve a wonderful year ahead. ❤️"
+- **Page 4 — Interactive Wishes:** Four frosted-glass cards (`✨ For Your Dreams` — `May every dream find its way into reality.`; `❤️ For Your Heart` — `May you always have reasons to smile.`; `🌟 For Your Journey` — `May every step take you somewhere beautiful.`; `🥂 For Your Success` — `May your efforts turn into achievements.`). Tapping a card smoothly expands a longer hidden wish in place.
+- **Page 5 — Interactive Playground (3 Pill Tabs):**
+  1. **Wish Tree 🌳:** Minimal gold-and-purple SVG tree where typing a 2027 wish adds a glowing star on the branches (saved in `localStorage`; tap a star to read it).
+  2. **Greeting & Fortune:** Enter a recipient's name, pick a wish theme, draw a 2027 fortune, preview the card live, copy a `?to=Name` link, or share via WhatsApp.
+  3. **2027 Self Portal:** Glowing portal button revealing:
+     "Hey! It's you, from the beginning of 2027. I don't know what this year has planned for you, but I hope you don't give up on yourself. I hope you take chances, meet wonderful people, laugh without worrying and become someone your past self would be proud of. Remember, you don't need to have everything figured out. Just keep going. Your story is still being written. ❤️"
+- **Page 6 — The Surprise Interaction:** Glowing sealed envelope with `"There's one more wish waiting for you..."` and button `Open Your Surprise 💌`. Clicking opens the flap, scatters golden sparkles, and reveals:
+  "✨ HAPPY NEW YEAR 2027! ❤️🥂
+  As we step into another beautiful year, I just want to take a moment to thank you for being a part of my life. Whether we talk every day, meet occasionally, share endless laughs, or simply stay connected from a distance, you hold a special place in my heart.
+  I hope this year brings you everything your heart has been wishing for — endless happiness, good health, genuine love, unexpected blessings, exciting opportunities and countless reasons to smile.
+  May you find the courage to chase your dreams, the strength to overcome your challenges, and the peace to appreciate even the smallest moments of life.
+  Thank you for being a part of my journey. I genuinely hope life treats you beautifully this year and gives you more reasons to feel proud, loved and happy.
+  Here's to new beginnings, unforgettable memories, beautiful surprises and a year filled with magic!
+  Stay happy, stay blessed, and never stop shining. ✨
+  With lots of love and warm wishes,
+  Happy New Year! ❤️"
+  Below a thin gold divider, add: `"I hope this year brings you closer to everything you've worked so hard for. You truly deserve beautiful things."`
+- **Page 7 — The Grand Finale & Footer:** Full-screen golden firework bursts behind `"May 2027 be the chapter you never want to end."`, `"Stay happy. Keep shining. Keep becoming."`, `"With lots of good wishes,"`, and `"Someone who wishes you the best. ✨"`, followed by `Share on WhatsApp`, `Copy Link`, `Save Greeting`, and a poetic custom footer line.
+
+### 6. Technical Polish & Output Format
+- Add Open Graph (`og:title`, `og:description`, `og:image`, `og:type`) and Twitter Card tags pointing to `preview-2027.png` (`1200×630`).
+- Zero pop-ups, full `@media (prefers-reduced-motion: reduce)` support, and proper `aria-label` / `aria-expanded` attributes.
+- Output the complete `index.html` in a single code block with zero truncation, followed by 3 brief steps to publish on GitHub Pages.
